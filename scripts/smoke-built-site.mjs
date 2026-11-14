@@ -15,6 +15,10 @@ const requiredFiles = [
   "writing/url-forwarding/index.html",
   "create-passport-photo/index.html",
   "writing/building-a-private-indian-passport-photo-tool/index.html",
+  "writing/diwali-courtyard-architecture/index.html",
+  "writing/toon-lab-animation-pipeline/index.html",
+  "writing/system-design-reels-methodology/index.html",
+  "writing/software-factory-methodology/index.html",
   "llms.txt",
   "resume/index.html",
   "contact/index.html",
@@ -61,6 +65,9 @@ const sitemap = await readFile(new URL('sitemap-0.xml', dist), 'utf8');
 if (sitemap.includes('/create-passport-photo/')) failures.push('Canonicalized tool landing page must not be in sitemap');
 const retiredArticles = ['passport-photo-size-a4-printing', 'local-photo-processing-privacy-testing'];
 if ((writing.match(/class="writing-card" href="\/writing\/[^\"]*passport[^\"]*"/g) || []).length !== 1) failures.push('Writing must list only one passport-photo article');
+for (const slug of ['diwali-courtyard-architecture', 'toon-lab-animation-pipeline', 'system-design-reels-methodology', 'software-factory-methodology']) {
+  if (!writing.includes(`/writing/${slug}/`)) failures.push(`Writing index missing ${slug}`);
+}
 if (!tool.includes('Make a 35 × 45 mm passport photo sheet for A4 printing.')) failures.push('Dedicated print-sheet search description missing');
 if (!tool.includes('rel="canonical" href="https://passport.chintanpuggalok.com/"')) failures.push('Tool landing page should canonicalize to the app subdomain');
 if (!tool.includes('demo-showcase.jpg') || !tool.includes('synthetic workflow illustration') || !tool.includes('Single-photo JPEG')) failures.push('Tool landing demo/output guidance missing');
