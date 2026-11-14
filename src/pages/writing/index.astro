@@ -3,16 +3,46 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { identity } from "../../../shared/portfolio";
 ---
 
-<BaseLayout title={`Writing — ${identity.name}`} description="Technical notes on backend engineering, web infrastructure, distributed systems, and applied AI.">
+<BaseLayout title={`Engineering Articles & Project Architecture — ${identity.name}`} description="Explore practical articles on privacy-first browser tools, multiplayer architecture, programmatic animation, system design and AI-assisted development.">
   <main class="page-shell">
     <header class="page-hero">
       <p class="eyebrow">Writing / Engineering notes</p>
-      <h1>Understanding systems by taking them apart.</h1>
-      <p>Build notes on software systems, privacy-conscious product decisions, and engineering experiments—written with the trade-offs and evidence included.</p>
+      <h1>Engineering articles and project architecture</h1>
+      <p>Explore how I build browser tools, multiplayer games, animations, educational reels, and AI-assisted workflows—with architecture, trade-offs, and verification explained.</p>
       <p>Looking for the <a href="https://passport.chintanpuggalok.com/">free Indian passport photo maker</a>? It opens the tool hosted separately.</p>
     </header>
     <section class="section" aria-label="Technical articles">
       <div class="writing-grid">
+        <a class="writing-card" href="/writing/passport-photos-architecture/">
+          <span class="card-kicker">Privacy · Nov 14, 2026 · 4 min</span>
+          <h3>Building a passport photo tool that keeps photos on your device</h3>
+          <p>Local image processing, print geometry, and the trade-offs of a privacy-first browser tool.</p>
+          <span class="card-arrow">Read article <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="writing-card" href="/writing/diwali-courtyard-architecture/">
+          <span class="card-kicker">Multiplayer · Nov 14, 2026 · 4 min</span>
+          <h3>Designing a shared Diwali Courtyard</h3>
+          <p>How a shared 3D party separates its visual world from authoritative game state.</p>
+          <span class="card-arrow">Read article <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="writing-card" href="/writing/toon-lab-animation-pipeline/">
+          <span class="card-kicker">Animation · Nov 14, 2026 · 4 min</span>
+          <h3>toon-lab: treating animation as data</h3>
+          <p>Character rigs, performance data, rendering, and visual review.</p>
+          <span class="card-arrow">Read article <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="writing-card" href="/writing/system-design-reels-methodology/">
+          <span class="card-kicker">Storytelling · Nov 14, 2026 · 4 min</span>
+          <h3>Turning system design into short-form stories</h3>
+          <p>A source-to-storyboard process for beginner-friendly technical reels.</p>
+          <span class="card-arrow">Read article <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="writing-card" href="/writing/software-factory-methodology/">
+          <span class="card-kicker">AI-assisted development · Nov 14, 2026 · 4 min</span>
+          <h3>Software Factory: making AI-assisted development inspectable</h3>
+          <p>Stages, audits, project memory, and authorization in a prototype development workflow.</p>
+          <span class="card-arrow">Read article <span aria-hidden="true">→</span></span>
+        </a>
         <a class="writing-card" href="/writing/url-forwarding">
           <span class="card-kicker">Network · Dec 29, 2024 · 4 min</span>
           <h3>How twitter.com redirects to x.com</h3>
