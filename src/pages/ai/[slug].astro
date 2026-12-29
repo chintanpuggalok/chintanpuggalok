@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { identity } from "../../../shared/portfolio";
+import { aiWork, type AiWorkItem } from "../../data/aiWork";
+
+export function getStaticPaths() {
+  return aiWork.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props { item: AiWorkItem }
+const { item } = Astro.props;
+const canonical = `https://chintanpuggalok.com/ai/${item.slug}/`;
+const title = `${item.title} — AI Work by ${identity.name}`;
+const description = item.body.length > 155 ? `${item.body.slice(0, 152).trimEnd()}…` : item.body;
+const related = item.related
+  .map((slug) => aiWork.find((i) => i.slug === slug))
+  .filter(Boolean) as AiWorkItem[];
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://chintanpuggalok.com/" },
+    { "@type": "ListItem", position: 2, name: "AI Work", item: "https://chintanpuggalok.com/ai/" },
+    { "@type": "ListItem", position: 3, name: item.title, item: canonical },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} type="article">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+  <main class="page-shell">
+    <header class="page-hero">
+      <p class="eyebrow"><a href="/ai/">AI Work</a> · {item.category}</p>
+      <h1>{item.title}</h1>
+      <p>{item.body}</p>
+      {item.link && (
+        <div class="page-hero-actions">
+          <a class="button-primary" href={item.link.href} target="_blank" rel="noreferrer">{item.link.label}</a>
+        </div>
+      )}
+    </header>
+    <section class="section">
+      <h2>Related AI work</h2>
+      <ul>
+        {related.map((r) => (
+          <li><a href={`/ai/${r.slug}/`}>{r.title}</a></li>
+        ))}
+      </ul>
+      <p><a href="/ai/">← All AI work</a> · <a href="/">Profile</a></p>
+    </section>
+  </main>
+</BaseLayout>
