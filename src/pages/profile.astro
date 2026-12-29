@@ -25,6 +25,7 @@ import {
         <p class="lead">{identity.shortBio}</p>
         <div class="hero-actions">
           <a class="button-primary" href="/ask?mode=visual">Ask my portfolio AI <span aria-hidden="true">→</span></a>
+          <a class="button-secondary" href="/ai/">AI Work</a>
           <a class="button-secondary" href={identity.resume} target="_blank">View résumé <span aria-hidden="true">↗</span></a>
           <a class="button-secondary" href={identity.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
@@ -121,6 +122,24 @@ import {
           </a>
         ))}
       </div>
+    </section>
+
+    <section class="section" id="ai-work" aria-labelledby="ai-work-title">
+      <div class="section-header">
+        <span class="section-index">04b / AI Work</span>
+        <div class="section-title">
+          <h2 id="ai-work-title">AI work, one honest page at a time.</h2>
+          <p>Thirteen short writeups — pricing and tax agents at Amazon, agent-to-agent handoffs, an auto-apply job agent, LLM inference, and agent-powered products. Each under 100 words, with public links where they exist.</p>
+        </div>
+      </div>
+      <ul>
+        <li><a href="/ai/agents-for-pricing-operations/">AI agents for pricing operations</a></li>
+        <li><a href="/ai/agent-to-agent-handoffs/">Agent-to-agent handoffs</a></li>
+        <li><a href="/ai/auto-apply-job-agent/">Auto-apply job agent</a></li>
+        <li><a href="/ai/llm-inference-sprint/">LLM inference sprint</a></li>
+        <li><a href="/ai/systems-vocabulary/">Systems Vocabulary</a></li>
+      </ul>
+      <div class="hero-actions"><a class="button-primary" href="/ai/">Browse all AI work →</a></div>
     </section>
 
     <section class="section" id="builds" aria-labelledby="builds-title">

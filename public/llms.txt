@@ -12,6 +12,23 @@
 - [Engineering writing](https://chintanpuggalok.com/writing)
 - [Contact](https://chintanpuggalok.com/contact)
 
+## AI work
+
+- [AI Work index](https://chintanpuggalok.com/ai/): thirteen short writeups on agentic AI, pricing agents, LLM inference and agent-powered products.
+- [Cross-border pricing and tax systems](https://chintanpuggalok.com/ai/pricing-and-tax-backend-at-amazon/)
+- [AI agents for pricing operations](https://chintanpuggalok.com/ai/agents-for-pricing-operations/)
+- [Agent-assisted testing and code review](https://chintanpuggalok.com/ai/uat-and-review-loop-agents/)
+- [AI-native engineering practice](https://chintanpuggalok.com/ai/ai-native-engineering-practice/)
+- [Agent-to-agent handoffs](https://chintanpuggalok.com/ai/agent-to-agent-handoffs/)
+- [Software Factory](https://chintanpuggalok.com/ai/software-factory/)
+- [Auto-apply job agent](https://chintanpuggalok.com/ai/auto-apply-job-agent/)
+- [LLM inference sprint (in progress)](https://chintanpuggalok.com/ai/llm-inference-sprint/)
+- [TensorTonic solutions](https://chintanpuggalok.com/ai/tensortonic-solutions/)
+- [Systems Vocabulary](https://chintanpuggalok.com/ai/systems-vocabulary/)
+- [Passport photo tool](https://chintanpuggalok.com/ai/passport-photo-tool/)
+- [Personal agent spaces](https://chintanpuggalok.com/ai/personal-agent-spaces/)
+- [Agent-assisted reel editing workflow](https://chintanpuggalok.com/ai/agent-assisted-reel-editing/)
+
 ## Articles
 
 - [How I built a privacy-first Indian passport photo maker](https://chintanpuggalok.com/writing/building-a-private-indian-passport-photo-tool/): the single consolidated article covering photo sizing, 300 DPI/A4 printing, browser-based processing, WebKit drafts, safe diagnostics, prioritized tests, measured model experiments, and the proposed native-mobile roadmap.

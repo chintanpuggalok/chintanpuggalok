@@ -24,10 +24,23 @@ const breadcrumb = {
     { "@type": "ListItem", position: 3, name: item.title, item: canonical },
   ],
 };
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: item.title,
+  description,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  author: { "@id": "https://chintanpuggalok.com/#person" },
+  about: item.category,
+  isPartOf: { "@type": "CollectionPage", name: "AI Work", url: "https://chintanpuggalok.com/ai/" },
+  ...(item.link ? { sameAs: item.link.href } : {}),
+};
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} type="article">
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(article)} />
   <main class="page-shell">
     <header class="page-hero">
       <p class="eyebrow"><a href="/ai/">AI Work</a> · {item.category}</p>
