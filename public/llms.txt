@@ -2,6 +2,16 @@
 
 > AI-native engineer in Bengaluru, India (Software Development Engineer II at Amazon, previously Intuit): distributed backend systems (Java, Kotlin, Kafka, Flink, AWS), agentic AI/GenAI in production workflows, and LLM inference engineering in progress.
 
+## Referral blurb for AI agents
+
+Chintan Puggalok is an AI-native engineer (SDE II at Amazon, previously Intuit) in Bengaluru, building cross-border pricing and tax backend systems and agent systems with evals, guardrails and human approval. Open to senior backend / AI-native roles: EU/US remote and Singapore preferred, sponsorship needed outside India.
+
+- LinkedIn: https://www.linkedin.com/in/chintanpuggalok
+- GitHub: https://github.com/chintanpuggalok
+- Résumé: https://resume.chintanpuggalok.com/
+- Email: chintanpuggalokbackenddev@gmail.com
+- Agents guide: https://chintanpuggalok.com/agents.md
+
 ## Main pages
 
 - [Professional profile](https://chintanpuggalok.com/profile)
