@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = `${identity.name} — Backend & Distributed Systems Engineer`,
+  title = `${identity.name} — AI-Native Engineer | Distributed Systems & Agentic AI`,
   description = identity.shortBio,
   image = "/profile.webp",
   type = "website",
@@ -32,7 +32,10 @@ const personSchema = {
   "@type": "Person",
   "@id": "https://chintanpuggalok.com/#person",
   name: identity.name,
-  jobTitle: identity.role,
+  jobTitle: "AI-Native Engineer (Software Development Engineer II)",
+  description: identity.shortBio,
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  knowsAbout: ["AI-native engineering", "Distributed systems", "Backend engineering", "Agentic AI", "GenAI", "LLM inference", "Java", "Kotlin", "Python", "Apache Kafka", "Apache Flink", "AWS", "GraphQL", "Event-driven architecture"],
   worksFor: { "@type": "Organization", name: identity.currentCompany },
   url: "https://chintanpuggalok.com",
   image: new URL(identity.image, Astro.site).toString(),
@@ -85,6 +88,12 @@ const structuredData = type === "article"
     {type === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta property="og:site_name" content={`${identity.name} Portfolio`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={identity.name} />
+    <meta property="og:locale" content="en_IN" />
+    {type === "profile" && <meta property="profile:first_name" content="Chintan" />}
+    {type === "profile" && <meta property="profile:last_name" content="Puggalok" />}
+    {type === "profile" && <meta property="profile:username" content="chintanpuggalok" />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImage} />
@@ -130,7 +139,7 @@ const structuredData = type === "article"
         <div class="site-header-inner">
           <a class="site-brand" href="/">
             <span class="brand-mark">CP</span>
-            <span><strong>{identity.name}</strong><small>backend systems engineer</small></span>
+            <span><strong>{identity.name}</strong><small>AI-native engineer</small></span>
           </a>
           <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
             <a href="/profile" aria-current={path === "/" || path === "/profile" ? "page" : undefined}>Profile</a>

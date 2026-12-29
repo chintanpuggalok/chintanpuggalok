@@ -1,6 +1,6 @@
 # Chintan Puggalok
 
-> Software Development Engineer II in Bengaluru, India, writing about backend systems, distributed software, web infrastructure, privacy-conscious product engineering, and applied AI.
+> AI-native engineer in Bengaluru, India (Software Development Engineer II at Amazon, previously Intuit): distributed backend systems (Java, Kotlin, Kafka, Flink, AWS), agentic AI/GenAI in production workflows, and LLM inference engineering in progress.
 
 ## Main pages
 
@@ -20,5 +20,7 @@
 ## Official profiles
 
 - [GitHub](https://github.com/chintanpuggalok)
+- [Résumé](https://resume.chintanpuggalok.com/)
+- [X](https://x.chintanpuggalok.com/)
 - [LinkedIn](https://www.linkedin.com/in/chintanpuggalok)
 - [DEV Community](https://dev.to/chintanpuggalok)

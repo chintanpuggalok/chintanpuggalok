@@ -62,11 +62,11 @@ export const identity = {
   role: "Software Development Engineer II",
   currentCompany: "Amazon",
   location: "Bengaluru, India",
-  eyebrow: "Backend engineer · Distributed systems · Agentic AI",
-  headline: "I build backend systems that stay reliable when the scale—and the stakes—grow.",
+  eyebrow: "AI-native engineer · Distributed systems · Agentic AI",
+  headline: "AI-native engineer building backend systems that stay reliable at scale.",
   shortBio:
-    "Software Engineer II with about three years of experience designing high-throughput distributed systems with Java, Kotlin, Kafka, Flink, and AWS, alongside agentic AI solutions that automate operational work.",
-  availability: "Open to thoughtful backend and platform opportunities",
+    "AI-native backend engineer in Bengaluru (SDE II at Amazon, previously Intuit) with about three years designing high-throughput distributed systems in Java, Kotlin, Kafka, Flink and AWS — and shipping agentic AI that automates operational work. Currently deepening LLM inference engineering.",
+  availability: "Open to AI-native backend, platform and inference opportunities",
   email: "chintanpuggalokbackenddev@gmail.com",
   image: "/profile.webp",
   resume: "/resume/chintan-puggalok-backend-engineer.pdf",
@@ -245,9 +245,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: "ai",
-    title: "Applied AI",
-    description: "Grounded assistants and agents designed around practical operational workflows.",
-    items: ["GenAI", "Agentic AI", "LangChain", "Retrieval", "Vector databases", "Knowledge synthesis"],
+    title: "AI-native engineering",
+    description: "Agents and GenAI designed around practical operational workflows, built with the same reliability bar as production backend systems.",
+    items: ["GenAI", "Agentic AI", "LangChain", "Retrieval", "Vector databases", "Knowledge synthesis", "LLM inference (deepening)"],
   },
 ];
 
@@ -271,7 +271,7 @@ const profileSource: PortfolioSource = {
   kind: "profile",
   title: "Professional summary",
   href: "/profile#about",
-  keywords: ["about", "summary", "who", "backend", "engineer", "amazon", "location", "hire", "opportunity"],
+  keywords: ["about", "summary", "who", "ai-native", "ai native engineer", "backend", "distributed systems", "agentic ai", "llm inference", "engineer", "amazon", "bengaluru", "location", "hire", "opportunity"],
   content: `${identity.name} is a ${identity.role} at ${identity.currentCompany} in ${identity.location}. ${identity.shortBio} ${identity.availability}.`,
 };
 

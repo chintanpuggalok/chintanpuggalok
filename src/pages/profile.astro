@@ -12,7 +12,7 @@ import {
 ---
 
 <BaseLayout
-  title={`${identity.name} — Backend & Distributed Systems Engineer`}
+  title={`${identity.name} — AI-Native Engineer in Bengaluru | Distributed Systems, Agentic AI & LLM Inference`}
   description={identity.shortBio}
   type="profile"
 >
@@ -86,7 +86,7 @@ import {
       <div class="section-header">
         <span class="section-index">03 / Capabilities</span>
         <div class="section-title">
-          <h2 id="capabilities-title">A backend toolkit organized around problems.</h2>
+          <h2 id="capabilities-title">An AI-native toolkit, organized around problems.</h2>
           <p>Technologies matter most when they support understandable architecture, reliable delivery, and observable production systems.</p>
         </div>
       </div>
@@ -106,7 +106,7 @@ import {
       <div class="section-header">
         <span class="section-index">04 / Selected projects</span>
         <div class="section-title">
-          <h2 id="projects-title">Applied AI built around real workflows.</h2>
+          <h2 id="projects-title">Agentic AI built around real workflows.</h2>
           <p>Agents and automation prototypes focused on reducing operational friction and making institutional knowledge easier to use.</p>
         </div>
       </div>
@@ -139,6 +139,10 @@ import {
         <div class="hero-actions">
           <a class="button-primary" href="https://passport.chintanpuggalok.com/">Open the free passport photo maker <span aria-hidden="true">→</span></a>
           <a class="button-secondary" href="/writing/building-a-private-indian-passport-photo-tool/">Build story and printing guide</a>
+          <a class="button-secondary" href="https://resume.chintanpuggalok.com/">Résumé</a>
+          <a class="button-secondary" href="https://linkedin.chintanpuggalok.com/">LinkedIn</a>
+          <a class="button-secondary" href="https://x.chintanpuggalok.com/">X</a>
+          <a class="button-secondary" href="https://create-passport-photo.chintanpuggalok.com/">Create passport photo</a>
         </div>
       </article>
     </section>
@@ -180,11 +184,30 @@ import {
       </div>
     </section>
 
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-header"><span class="section-index">08 / FAQ</span><div class="section-title"><h2 id="faq-title">AI-native engineer, in plain terms.</h2></div></div>
+      <div class="credentials-grid">
+        <article class="credential-card"><h3>What does AI-native engineer mean here?</h3><p>Backend and distributed-systems engineering where GenAI and agents are part of the system design from the start — grounded retrieval, agent workflows and knowledge synthesis with production reliability, observability and evaluation, not demos bolted on afterwards.</p></article>
+        <article class="credential-card"><h3>What is Chintan Puggalok's background?</h3><p>Software Development Engineer II at Amazon in Bengaluru since August 2025, previously SDE II and SDE I at Intuit. About three years building high-throughput systems with Java, Kotlin, Python, Spring Boot, Kafka, Apache Flink, GraphQL and AWS. BTech in Computer Science and Applied Mathematics from IIIT Delhi (2023).</p></article>
+        <article class="credential-card"><h3>What AI work has he shipped?</h3><p>A GenAI ticketing-analysis agent that turns operational ticket patterns into knowledge-transfer reports, an agentic hiring bot using LangChain and a vector database, and a phone-screen automation prototype. He is currently deepening LLM inference engineering.</p></article>
+        <article class="credential-card"><h3>Where is he based and what is he open to?</h3><p>Based in Bengaluru, India. Open to AI-native backend, platform and inference opportunities. Reach him via the contact page, LinkedIn or GitHub.</p></article>
+      </div>
+      <script is:inline type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: [
+          { "@type": "Question", name: "What does AI-native engineer mean here?", acceptedAnswer: { "@type": "Answer", text: "Backend and distributed-systems engineering where GenAI and agents are part of the system design from the start, with production reliability, observability and evaluation." } },
+          { "@type": "Question", name: "What is Chintan Puggalok's background?", acceptedAnswer: { "@type": "Answer", text: "Software Development Engineer II at Amazon in Bengaluru since August 2025, previously at Intuit. About three years building high-throughput systems with Java, Kotlin, Python, Kafka, Apache Flink, GraphQL and AWS. BTech from IIIT Delhi (2023)." } },
+          { "@type": "Question", name: "What AI work has he shipped?", acceptedAnswer: { "@type": "Answer", text: "A GenAI ticketing-analysis agent, an agentic hiring bot using LangChain and a vector database, and a phone-screen automation prototype. Currently deepening LLM inference engineering." } },
+          { "@type": "Question", name: "Where is he based and what is he open to?", acceptedAnswer: { "@type": "Answer", text: "Based in Bengaluru, India. Open to AI-native backend, platform and inference opportunities." } },
+        ],
+      })} />
+    </section>
+
     <section class="section">
       <div class="cta-panel">
         <div>
           <p class="eyebrow"><span class="status-dot"></span>{identity.availability}</p>
-          <h2>Have a backend problem worth thinking deeply about?</h2>
+          <h2>Have an AI-native or backend problem worth thinking deeply about?</h2>
           <p>Ask the portfolio agent for context, or reach out directly for a human conversation.</p>
         </div>
         <div class="hero-actions">
