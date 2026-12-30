@@ -1158,3 +1158,77 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Redesign 2026-12-30 — Karpathy restraint + evidence density.
+   Monochrome warm base, one amber accent, flat 1px borders, mono kickers.
+   No gradients, glows, or card soup. Content/SEO/AEO unchanged. */
+:root{
+  --bg:#0b0b0a; --bg-raised:#111110; --panel:#131312; --panel-solid:#131312; --panel-soft:#1a1a18;
+  --text:#f4f1ea; --text-soft:#d8d3c8; --muted:#a8a294; --dim:#a8a294;
+  --line:rgba(244,241,234,.14); --line-strong:rgba(244,241,234,.32);
+  --accent:#e8a33d; --accent-bright:#f5bc63; --accent-soft:rgba(232,163,61,.12);
+  --violet:#e8a33d; --success:#e8a33d; --shadow:none;
+  --radius-sm:4px; --radius:6px; --radius-lg:8px; --max:1120px;
+}
+:root[data-theme="light"]{
+  --bg:#f7f4ec; --bg-raised:#fffdf7; --panel:#fffdf7; --panel-solid:#fffdf7; --panel-soft:#efe9db;
+  --text:#171512; --text-soft:#3d382f; --muted:#5d574b; --dim:#5d574b;
+  --line:rgba(23,21,18,.16); --line-strong:rgba(23,21,18,.38);
+  --accent:#92560a; --accent-bright:#7a4806; --accent-soft:rgba(146,86,10,.10);
+  --violet:#92560a; --success:#92560a; --shadow:none;
+}
+body{background:var(--bg)}
+::selection{background:var(--accent-soft);color:var(--text)}
+.site-header{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+.brand-mark{background:transparent;box-shadow:none;border-color:var(--line-strong);color:var(--accent);border-radius:4px}
+.site-nav a{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.page-hero::after,.profile-image-wrap::before,.profile-image-wrap::after,.cta-panel::after{display:none}
+.status-dot{box-shadow:none;background:var(--accent)}
+.eyebrow,.section-index,.card-kicker{color:var(--accent)}
+/* Hero: lead with work, left-aligned, portrait as evidence not centrepiece */
+.profile-hero{grid-template-columns:minmax(0,1fr) 260px;text-align:left;padding:88px 0 72px;gap:56px}
+.profile-hero>div:first-child{grid-row:auto}
+.profile-hero .eyebrow,.profile-hero .hero-actions{justify-content:flex-start}
+.profile-hero h1{margin-inline:0;font-size:clamp(44px,5.6vw,68px);letter-spacing:-.055em}
+.profile-hero .lead{margin-inline:0;max-width:640px}
+.profile-image-wrap{grid-row:auto;width:260px;margin:0;justify-self:end}
+.profile-image-wrap img{border-radius:6px!important;aspect-ratio:1;border:0;filter:grayscale(18%) contrast(1.03)}
+.button-primary{background:var(--accent);border-color:var(--accent);color:#171106;border-radius:4px;transition:background .2s ease,border-color .2s ease}
+:root[data-theme="light"] .button-primary{color:#fffdf7}
+.button-primary:hover{background:var(--accent-bright);color:#171106}
+:root[data-theme="light"] .button-primary:hover{color:#fffdf7}
+.button-secondary{background:transparent;border-radius:4px;transition:border-color .2s ease,color .2s ease}
+.button-secondary:hover{border-color:var(--accent);color:var(--accent-bright)}
+.section{padding:88px 0}
+.section-title h2{letter-spacing:-.04em}
+.metric-grid{border-radius:6px}
+.metric-card{background:var(--panel-solid)}
+.metric-card strong{color:var(--text);border-top:2px solid var(--accent);padding-top:14px}
+.capability-card,.project-card,.writing-card,.credential-card{background:var(--panel-solid);border-radius:6px;box-shadow:none;transition:border-color .2s ease,transform .2s ease}
+a.project-card:hover,a.writing-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tag{border-radius:3px;font-family:var(--mono);font-size:11px;background:transparent}
+.cta-panel{background:var(--panel-solid);border:1px solid var(--line-strong);border-radius:6px;box-shadow:none}
+.timeline-item::before{box-shadow:none;background:var(--accent)}
+/* AI Work evidence list */
+.ai-category{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.ai-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ai-list li{border-bottom:1px solid var(--line)}
+.ai-list a{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;gap:24px;align-items:baseline;padding:20px 4px;color:var(--text);text-decoration:none;transition:background .2s ease,padding-left .2s ease}
+.ai-list a:hover{background:var(--accent-soft);padding-left:12px;color:var(--text)}
+.ai-list .ai-title{font-weight:600;font-size:18px;letter-spacing:-.02em}
+.ai-list p{margin:0;color:var(--muted);font-size:15px}
+.ai-list .ai-arrow{color:var(--accent);font-family:var(--mono)}
+.ai-related{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.ai-related li{border-bottom:1px solid var(--line);padding:14px 4px}
+blockquote{border-left:2px solid var(--accent);margin:24px 0;padding:4px 0 4px 20px;color:var(--text-soft);font-size:18px;line-height:1.6}
+@media (max-width:900px){
+  .profile-hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:56px 0}
+  .profile-image-wrap{width:min(220px,60vw);justify-self:start}
+  .ai-list a{grid-template-columns:minmax(0,1fr) auto}
+  .ai-list p{grid-column:1/-1}
+  .section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  a.project-card:hover,a.writing-card:hover{transform:none}
+}

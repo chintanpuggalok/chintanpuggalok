@@ -44,12 +44,11 @@ const categories = [...new Set(aiWork.map((i) => i.category))];
     </header>
     {categories.map((category) => (
       <section class="section">
-        <h2>{category}</h2>
-        <ul>
+        <h2 class="ai-category">{category}</h2>
+        <ul class="ai-list">
           {aiWork.filter((i) => i.category === category).map((item) => (
             <li>
-              <a href={`/ai/${item.slug}/`}>{item.title}</a>
-              <p>{item.body.split(". ")[0]}.</p>
+              <a href={`/ai/${item.slug}/`}><span class="ai-title">{item.title}</span><p>{item.body.split(". ")[0]}.</p><span class="ai-arrow" aria-hidden="true">→</span></a>
             </li>
           ))}
         </ul>
