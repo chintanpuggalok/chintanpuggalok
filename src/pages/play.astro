@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const title = "Play KV Cache — a tiny inference game | Chintan Puggalok";
+const description = "A 45-second inference game: catch falling tokens in your KV cache, dodge evictions, and keep the context window alive. Built by AI-native engineer Chintan Puggalok.";
+---
+<BaseLayout title={title} description={description} canonical="https://chintanpuggalok.com/play/">
+<main class="page-shell">
+  <header class="page-hero">
+    <p class="eyebrow"><span class="status-dot"></span>08 / PLAY</p>
+    <h1>KV Cache: keep the context alive.</h1>
+    <p>Catch tokens to fill the cache. Dodge <strong>evictions</strong> — they flush 30 points. 45 seconds, keyboard (← →) or drag on touch. A tiny inference game, because portfolios should be playable too.</p>
+  </header>
+  <section class="section" aria-label="KV Cache game">
+    <div class="kv-hud" role="status" aria-live="polite">
+      <span>SCORE <strong id="kv-score">0</strong></span>
+      <span>TIME <strong id="kv-time">45</strong>s</span>
+      <span>BEST <strong id="kv-best">0</strong></span>
+      <span id="kv-msg">Press start — or hit Space.</span>
+    </div>
+    <div id="kv-stage" tabindex="0" aria-label="Game area. Use left and right arrow keys, or drag, to move the cache.">
+      <div id="kv-cache" aria-hidden="true">KV&nbsp;CACHE</div>
+    </div>
+    <div class="kv-controls">
+      <button id="kv-start" type="button">Start</button>
+      <button id="kv-pause" type="button" disabled>Pause</button>
+      <button id="kv-restart" type="button" disabled>Restart</button>
+    </div>
+    <p class="kv-note">Real KV cache, briefly: a transformer stores key/value tensors for past tokens so each new token doesn't recompute attention over the whole prompt. PagedAttention (vLLM) pages that memory like virtual memory. This game is the toy version. <a href="/ai/">Read the AI work →</a></p>
+  </section>
+</main>
+<style>
+  .kv-hud{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;letter-spacing:.04em;margin-bottom:.75rem}
+  .kv-hud strong{color:#e8a33d}
+  #kv-msg{opacity:.75}
+  #kv-stage{position:relative;height:min(52vh,420px);min-height:300px;border:1px solid rgba(232,163,61,.45);border-radius:6px;overflow:hidden;background:rgba(127,127,127,.06);touch-action:none;outline-offset:3px}
+  #kv-cache{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:.55rem 1.1rem;border:1px solid #e8a33d;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;letter-spacing:.12em;color:#e8a33d;background:rgba(0,0,0,.25);white-space:nowrap;user-select:none}
+  .kv-token{position:absolute;padding:.18rem .5rem;border:1px solid currentColor;border-radius:999px;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;transform:translateX(-50%);user-select:none;pointer-events:none}
+  .kv-good{color:#e8a33d}.kv-bad{color:#e05d4d}
+  .kv-controls{display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap}
+  .kv-controls button{font-family:ui-monospace,Menlo,monospace;padding:.6rem 1.2rem;border:1px solid #e8a33d;border-radius:4px;background:transparent;color:inherit;cursor:pointer;min-height:44px}
+  .kv-controls button:hover:not(:disabled),.kv-controls button:focus-visible{background:#e8a33d;color:#171512}
+  .kv-controls button:disabled{opacity:.4;cursor:default}
+  .kv-note{margin-top:1.25rem;opacity:.85;max-width:65ch}
+  @media (prefers-reduced-motion:reduce){.kv-token{transition:none}}
+</style>
+<script is:inline>
+(() => {
+  const stage=document.getElementById('kv-stage'),cache=document.getElementById('kv-cache');
+  const scoreEl=document.getElementById('kv-score'),timeEl=document.getElementById('kv-time'),bestEl=document.getElementById('kv-best'),msg=document.getElementById('kv-msg');
+  const startBtn=document.getElementById('kv-start'),pauseBtn=document.getElementById('kv-pause'),restartBtn=document.getElementById('kv-restart');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WORDS=['the','token','cache','agent','eval','prompt','vector','latency','batch','stream','model','context'];
+  let score=0,best=+(localStorage.getItem('kv-best')||0),timeLeft=45,playing=false,paused=false,raf=0,last=0,spawnAt=0,tokens=[],cacheX=0.5,keys={};
+  bestEl.textContent=best;
+  const W=()=>stage.clientWidth,H=()=>stage.clientHeight;
+  function place(){cache.style.left=(cacheX*W())+'px';}
+  function spawn(now){
+    const bad=Math.random()<0.22,el=document.createElement('span');
+    el.className='kv-token '+(bad?'kv-bad':'kv-good');
+    el.textContent=bad?'evict!':WORDS[Math.floor(Math.random()*WORDS.length)];
+    stage.appendChild(el);
+    tokens.push({el,x:0.06+Math.random()*0.88,y:-24,speed:(reduced?55:85)+Math.random()*70+(45-timeLeft)*1.6,bad});
+    spawnAt=now+(reduced?900:620)+Math.random()*380;
+  }
+  function end(){
+    playing=false;cancelAnimationFrame(raf);
+    tokens.forEach(t=>t.el.remove());tokens=[];
+    if(score>best){best=score;localStorage.setItem('kv-best',best);bestEl.textContent=best;}
+    msg.textContent='Game over — score '+score+'. '+(score>=250?'Cache hit rate: elite.':score>=150?'Solid serving.':'Context evicted. Run it back?');
+    startBtn.disabled=false;startBtn.textContent='Play again';pauseBtn.disabled=true;restartBtn.disabled=false;
+  }
+  function loop(now){
+    if(!playing||paused)return;
+    const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+    timeLeft-=dt;timeEl.textContent=Math.max(0,Math.ceil(timeLeft));
+    if(timeLeft<=0)return end();
+    if(keys.ArrowLeft)cacheX-=dt*1.4; if(keys.ArrowRight)cacheX+=dt*1.4;
+    cacheX=Math.max(0.08,Math.min(0.92,cacheX));place();
+    if(now>=spawnAt)spawn(now);
+    const cacheTop=H()-14-cache.offsetHeight,cacheHalf=cache.offsetWidth/2;
+    tokens=tokens.filter(t=>{
+      t.y+=t.speed*dt;t.el.style.left=(t.x*W())+'px';t.el.style.top=t.y+'px';
+      const caught=t.y+18>=cacheTop&&t.y<cacheTop+26&&Math.abs(t.x*W()-cacheX*W())<cacheHalf+14;
+      if(caught){score=Math.max(0,score+(t.bad?-30:10));scoreEl.textContent=score;msg.textContent=t.bad?'Evicted! −30':'Cache hit +10';t.el.remove();return false;}
+      if(t.y>H()+30){t.el.remove();return false;}
+      return true;
+    });
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){
+    tokens.forEach(t=>t.el.remove());tokens=[];score=0;timeLeft=45;paused=false;playing=true;cacheX=0.5;
+    scoreEl.textContent=0;timeEl.textContent=45;msg.textContent='Catch tokens, dodge evictions.';
+    startBtn.disabled=true;pauseBtn.disabled=false;pauseBtn.textContent='Pause';restartBtn.disabled=false;
+    place();last=performance.now();spawnAt=last+200;stage.focus({preventScroll:true});
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  startBtn.onclick=start;restartBtn.onclick=start;
+  pauseBtn.onclick=()=>{if(!playing)return;paused=!paused;pauseBtn.textContent=paused?'Resume':'Pause';msg.textContent=paused?'Paused.':'Resumed.';if(!paused){last=performance.now();raf=requestAnimationFrame(loop);}};
+  addEventListener('keydown',e=>{
+    if(e.key===' '&&!playing){e.preventDefault();start();}
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){keys[e.key]=true;if(playing)e.preventDefault();}
+  });
+  addEventListener('keyup',e=>keys[e.key]=false);
+  const drag=e=>{const r=stage.getBoundingClientRect();cacheX=Math.max(0.08,Math.min(0.92,(e.clientX-r.left)/r.width));place();};
+  stage.addEventListener('pointerdown',drag);
+  stage.addEventListener('pointermove',e=>{if(e.buttons)drag(e);});
+  addEventListener('resize',place);place();
+})();
+</script>
+</BaseLayout>

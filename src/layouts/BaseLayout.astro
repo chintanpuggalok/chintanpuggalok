@@ -146,6 +146,7 @@ const structuredData = type === "article"
             <a href="/experience" aria-current={path.startsWith("/experience") ? "page" : undefined}>Experience</a>
             <a href="/projects" aria-current={path.startsWith("/projects") ? "page" : undefined}>Projects</a>
             <a href="/ai/" aria-current={path.startsWith("/ai") ? "page" : undefined}>AI Work</a>
+            <a href="/play" aria-current={path === "/play" ? "page" : undefined}>Play</a>
             <a href="/writing" aria-current={path.startsWith("/writing") ? "page" : undefined}>Writing</a>
             <a href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</a>
             <a class="nav-chat" href="/ask?mode=visual">Ask AI</a>
@@ -170,6 +171,7 @@ const structuredData = type === "article"
             <a href={identity.links.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={identity.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="/ai/">AI Work</a>
+            <a href="/play">Play KV Cache</a>
             <a href="/llms.txt">llms.txt</a>
             <a href="/agents.md">For AI agents</a>
             <a href="/privacy">Privacy</a>
