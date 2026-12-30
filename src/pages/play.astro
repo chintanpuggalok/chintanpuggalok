@@ -28,7 +28,8 @@ const description = "A 45-second inference game: catch falling tokens in your KV
     <p class="kv-note">Real KV cache, briefly: a transformer stores key/value tensors for past tokens so each new token doesn't recompute attention over the whole prompt. PagedAttention (vLLM) pages that memory like virtual memory. This game is the toy version. <a href="/ai/">Read the AI work →</a></p>
   </section>
 </main>
-<style>
+<style is:global>
+  /* is:global required: tokens are created in JS and lack Astro's scoped-style attribute */
   .kv-hud{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;letter-spacing:.04em;margin-bottom:.75rem}
   .kv-hud strong{color:#e8a33d}
   #kv-msg{opacity:.75}
